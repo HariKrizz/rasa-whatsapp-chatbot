@@ -1,0 +1,149 @@
+version: "3.1"
+
+intents:
+  - greet
+  - goodbye
+  - affirm
+  - deny
+  - book_appointment
+  - cancel_appointment
+  - check_timings
+  - inform
+  - check_doctors
+
+entities:  
+  - patient_name
+  - doctor_specialty
+  - appointment_date
+  - appointment_time
+
+slots:
+  patient_name:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: patient_name
+        conditions:
+          - active_loop: appointment_form
+            requested_slot: patient_name
+      - type: from_text
+        conditions:
+          - active_loop: appointment_form
+            requested_slot: patient_name
+        not_intent:
+          - check_doctors
+          - check_timings
+          - cancel_appointment
+          - goodbye
+  doctor_specialty:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: doctor_specialty
+        not_intent:
+          - check_doctors
+          - check_timings
+          - cancel_appointment
+          - goodbye
+      - type: from_text
+        not_intent:
+          - check_doctors
+          - check_timings
+          - cancel_appointment
+          - goodbye
+        conditions:
+          - active_loop: appointment_form
+            requested_slot: doctor_specialty
+
+  appointment_date:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: appointment_date
+        conditions:
+          - active_loop: appointment_form
+            requested_slot: appointment_date
+      - type: from_text
+        conditions:
+          - active_loop: appointment_form
+            requested_slot: appointment_date
+        not_intent:
+          - check_doctors
+          - check_timings
+          - cancel_appointment
+          - goodbye
+
+  appointment_time:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: appointment_time
+        conditions:
+          - active_loop: appointment_form
+            requested_slot: appointment_time
+      - type: from_text
+        conditions:
+          - active_loop: appointment_form
+            requested_slot: appointment_time
+        not_intent:
+          - check_doctors
+          - check_timings
+          - cancel_appointment
+          - goodbye
+
+forms:
+  appointment_form:
+    required_slots:
+      - doctor_specialty
+      - appointment_date
+      - appointment_time
+      - patient_name
+
+responses:
+  utter_greet:
+    - text: "Hello! Welcome to CityCare Clinic. I can help you book an appointment, cancel one, or check clinic timings. How can I help you today?"
+
+  utter_goodbye:
+    - text: "Take care! Feel free to message anytime you need to book or check an appointment."
+
+  utter_clinic_timings:
+    - text: "Our clinic is open Monday to Saturday from 9:00 AM to 8:00 PM. We are closed on Sundays."
+
+  utter_ask_doctor_specialty:
+    - text: "Which doctor or department would you like to see? (e.g., General Physician, Dentist, Dermatologist, ENT)"
+
+  utter_ask_appointment_date:
+    - text: "What date would you prefer for your appointment? (e.g., tomorrow, Monday, 22 December)"
+
+  utter_ask_appointment_time:
+    - text: "What time works best for you? (e.g., 10:30 AM, 4:00 PM)"
+
+  utter_ask_patient_name:
+    - text: "May I have the patient's full name to complete the booking?"
+
+  utter_appointment_summary:
+    - text: "Thanks, {patient_name}! Your appointment request is noted for a {doctor_specialty} on {appointment_date} at {appointment_time}. Should I confirm this booking?"
+
+  utter_appointment_confirmed:
+    - text: "Your appointment is confirmed! See you on {appointment_date} at {appointment_time}."
+
+  utter_appointment_cancelled:
+    - text: "No problem, I have cancelled the appointment request."
+
+  utter_cancel_help:
+    - text: "To cancel an existing appointment, please share your registered phone number or patient name, and our front desk will cancel it shortly."
+
+actions:
+  - action_list_doctors
+  - action_submit_appointment
+  - action_reset_appointment_slots
+  - action_ask_doctor_specialty
+  - validate_appointment_form
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

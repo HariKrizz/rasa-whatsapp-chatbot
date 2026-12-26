@@ -1,0 +1,33 @@
+version: "3.1"
+
+stories:
+  - story: greet and book appointment confirmed
+    steps:
+      - intent: greet
+      - action: utter_greet
+      - intent: book_appointment
+      - action: appointment_form
+      - active_loop: appointment_form
+      - active_loop: null
+      - action: utter_appointment_summary
+      - intent: affirm
+      - action: action_submit_appointment
+      - action: action_reset_appointment_slots
+
+  - story: book appointment cancelled by user
+    steps:
+      - intent: book_appointment
+      - action: appointment_form
+      - active_loop: appointment_form
+      - active_loop: null
+      - action: utter_appointment_summary
+      - intent: deny
+      - action: action_reset_appointment_slots
+      - action: utter_appointment_cancelled
+
+  - story: greet and check timings
+    steps:
+      - intent: greet
+      - action: utter_greet
+      - intent: check_timings
+      - action: utter_clinic_timings

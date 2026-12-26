@@ -1,0 +1,172 @@
+version: "3.1"
+
+nlu:
+  - lookup: doctor_specialty
+    examples: |
+      - dentist
+      - dermatologist
+      - general physician
+      - general medicine
+      - pediatrician
+      - cardiologist
+      - orthopedics
+      - neurologist
+      - ENT
+
+  - synonym: dermatologist
+    examples: |
+      - skin specialist
+      - skin doctor
+      - dermatology
+      - dermat
+
+  - synonym: dentist
+    examples: |
+      - dental
+      - tooth doctor
+      - dentist
+
+  - synonym: general physician
+    examples: |
+      - GP
+      - family doctor
+      - primary care doctor
+      - general medicine
+
+  - synonym: pediatrician
+    examples: |
+      - child doctor
+      - kids doctor
+      - pediatrics
+
+  - synonym: cardiologist
+    examples: |
+      - heart specialist
+      - heart doctor
+      - cardio
+
+  - synonym: orthopedics
+    examples: |
+      - bone doctor
+      - orthopedic surgeon
+      - bone specialist
+      - ortho
+
+  - synonym: neurologist
+    examples: |
+      - neuro
+      - brain doctor
+      - nerve specialist
+
+  - synonym: ENT
+    examples: |
+      - ear, nose, and throat doctor
+
+
+  - intent: greet
+    examples: |
+      - hi
+      - hello
+      - hey
+      - good morning
+      - good evening
+      - hi there
+
+  - intent: goodbye
+    examples: |
+      - bye
+      - goodbye
+      - see you later
+      - thanks bye
+      - have a nice day
+
+  - intent: affirm
+    examples: |
+      - yes
+      - yeah
+      - sure
+      - correct
+      - confirm
+      - yes please
+      - go ahead
+
+  - intent: deny
+    examples: |
+      - no
+      - nope
+      - don't book
+      - cancel it
+      - not right now
+      - wrong details
+
+  - intent: check_timings
+    examples: |
+      - what are your clinic timings?
+      - when are you open?
+      - clinic opening hours
+      - are you open on Sunday?
+      - what time does the clinic close?
+
+  - intent: check_doctors
+    examples: |
+      - what doctors are available for [dentist](doctor_specialty)?
+      - list doctors in [dermatology](doctor_specialty)
+      - who are the [general physician](doctor_specialty) doctors?
+      - list doctors in [general medicine](doctor_specialty)
+      - available [family doctor](doctor_specialty)
+      - show me available [cardiologist](doctor_specialty)
+      - do you have any [pediatrician](doctor_specialty)?
+      - which [dentist](doctor_specialty) can I see?
+      - available doctors in [orthopedics](doctor_specialty)
+      - can I see the list of [pediatrician](doctor_specialty) doctors?
+      - [ENT](doctor_specialty) doctor list?
+
+  - intent: cancel_appointment
+    examples: |
+      - I want to cancel my appointment
+      - cancel my booking
+      - please cancel my slot
+      - can I cancel my visit?
+
+  - intent: book_appointment
+    examples: |
+      - appointment
+      - book
+      - booking
+      - book doctor
+      - book a visit
+      - book an appointment
+      - new booking
+      - I want to book an appointment
+      - book a doctor appointment
+      - I need to see a [dentist](doctor_specialty)
+      - book an appointment with a [dermatologist](doctor_specialty)
+      - I want to visit the [general physician](doctor_specialty) [tomorrow](appointment_date)
+      - schedule a visit for [Monday](appointment_date) at [10:30 AM](appointment_time)
+      - need a [dentist](doctor_specialty) on [22 December](appointment_date) at [4:00 PM](appointment_time)
+      - can I book a slot?
+      - I'd like to schedule an appointment
+
+  - intent: inform
+    examples: |
+      - [dentist](doctor_specialty)
+      - [dermatologist](doctor_specialty)
+      - [general physician](doctor_specialty)
+      - [general medicine](doctor_specialty)
+      - [pediatrician](doctor_specialty)
+      - [cardiologist](doctor_specialty)
+      - [orthopedics](doctor_specialty)
+      - [neurologist](doctor_specialty)
+      - [ENT](doctor_specialty)
+      - [tomorrow](appointment_date)
+      - [today](appointment_date)
+      - [Monday](appointment_date)
+      - [next Friday](appointment_date)
+      - [25 December](appointment_date)
+      - [10:00 AM](appointment_time)
+      - [11:30 AM](appointment_time)
+      - [3:00 PM](appointment_time)
+      - [5:30 PM](appointment_time)
+      - my name is [Harikrishnan](patient_name)
+      - I am [Ananya](patient_name)
+      - [Rahul Nair](patient_name)

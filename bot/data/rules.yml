@@ -1,0 +1,60 @@
+version: "3.1"
+
+rules:
+  - rule: Say goodbye anytime the user says goodbye
+    steps:
+      - intent: goodbye
+      - action: utter_goodbye
+
+  - rule: Tell clinic timings anytime the user asks
+    steps:
+      - intent: check_timings
+      - action: utter_clinic_timings
+
+  - rule: Handle cancel appointment request
+    steps:
+      - intent: cancel_appointment
+      - action: utter_cancel_help
+
+  - rule: Activate appointment form
+    steps:
+      - intent: book_appointment
+      - action: appointment_form
+      - active_loop: appointment_form
+
+  - rule: Submit appointment form
+    condition:
+      - active_loop: appointment_form
+    steps:
+      - action: appointment_form
+      - active_loop: null
+      - slot_was_set:
+          - requested_slot: null
+      - action: utter_appointment_summary
+
+  - rule: Check available doctors
+    steps:
+      - intent: check_doctors
+      - action: action_list_doctors
+
+  - rule: Interruption - list doctors while booking
+    condition:
+      - active_loop: appointment_form
+    steps:
+      - intent: check_doctors
+      - action: action_list_doctors
+      - action: appointment_form
+      - active_loop: appointment_form
+
+  - rule: Confirm appointment booking
+    steps:
+      - intent: affirm
+      - action: action_submit_appointment
+      - action: action_reset_appointment_slots
+
+  - rule: Cancel appointment booking at summary
+    steps:
+      - action: utter_appointment_summary
+      - intent: deny
+      - action: action_reset_appointment_slots
+      - action: utter_appointment_cancelled
